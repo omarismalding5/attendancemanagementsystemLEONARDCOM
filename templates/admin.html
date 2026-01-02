@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LeonardCOM Login</title>
+    <script src="{{url_for('static', filename='js/js.js')}}"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/admin.css')}}">
+</head>
+<br><br><br><br><br>
+<body>
+  <div class="cheese">
+    <div class="gouda">
+      <div class="swiss">
+        <center><img src="{{url_for('static', filename='New Project.png')}}" alt='Official logo' width='300px' height='150px'></center>
+      <center><h1>Administrator Login</h1></center><br>
+      <center><p>© 2023 LeonardCOM, Inc. All rights reserved.</p></center>
+      </span>
+      </div>
+    </div>
+
+        <div class="feta">
+            {% if error %}
+            <center><p>{{ error }}</p></center>
+            {% endif %}
+          <form method="POST" onsubmit="return validateLogin()">
+              <h6>Admin Login</h6>
+              <p><a href="{{ url_for('login') }}">Back to main login page</a></p>
+              <div class="inputs">
+                  <input type="text" id="username" name="username" placeholder="Username.." required>
+                  <br>
+                      <input type="password" id="passwordinput-(showpassword)" name="password" placeholder="Password.." required>
+                      Show Password:<input class="widelookincheckbox" type="checkbox" onclick="passwordexpose()"><br></br>
+              </div>
+              <input type="submit" value="Login">
